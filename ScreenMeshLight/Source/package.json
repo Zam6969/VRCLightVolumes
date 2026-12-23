@@ -1,0 +1,23 @@
+{
+  "name": "red.sim.lightvolumes",
+  "displayName": "VRC Light Volumes | Screen Mesh Light",
+  "description": "Optimized voxel-based and analytic lighting solution for VRChat",
+  "version": "3.0.1-screen.1",
+  "unity": "2022.3",
+  "author": {
+    "name": "RED_SIM",
+    "url": "https://github.com/REDSIM/"
+  },
+  "documentationUrl": "https://github.com/Zam6969/VRCLightVolumes#screen-mesh-light",
+  "changelogUrl": "https://github.com/REDSIM/VRCLightVolumes/releases",
+  "keywords": [
+    "shaders",
+    "lighting",
+    "vfx"
+  ],
+  "license": "MIT",
+  "type": "assets",
+  "dependencies": {
+    "com.unity.editorcoroutines": "1.0.0"
+  }
+}

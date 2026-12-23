@@ -1,11 +1,45 @@
-**VRC Light Volumes** | [How to Use](./Documentation/HowToUse.md) | [Best Practices](./Documentation/BestPractices.md) | [Udon Sharp API](./Documentation/UdonSharpAPI.md) | [For Shader Developers](./Documentation/ForShaderDevelopers.md) | [Compatible Shaders](./Documentation/CompatibleShaders.md)
+**VRC Light Volumes** | [Screen Mesh Light](#screen-mesh-light) | [How to Use](./Documentation/HowToUse.md) | [Best Practices](./Documentation/BestPractices.md) | [Udon Sharp API](./Documentation/UdonSharpAPI.md) | [For Shader Developers](./Documentation/ForShaderDevelopers.md) | [Compatible Shaders](./Documentation/CompatibleShaders.md)
 
 <p align="center"> <img src="./Documentation/LogoMain.png#gh-dark-mode-only" alt="VRC Light Volumes Main Logo" width="627" /></p>
 <p align="center"> <img src="./Documentation/LogoMainBright.png#gh-light-mode-only" alt="VRC Light Volumes Main Logo" width="627" /></p>
 
 VRC Light Volumes is an optimized nextgen voxel based light probes replacement and analytic lighting solution for VRChat.
 
-**[Installation process described here](#Installation-through-VRChat-Creator-Companion)**
+## Screen Mesh Light
+
+Make a video screen cast its colors onto nearby **Light Volumes-compatible surfaces and avatars**. The tool samples different parts of the screen, so a red left half and blue right half can light different parts of the room. It keeps your existing screen material and video player.
+
+**[Download Screen Mesh Light for Unity 2022.3](https://github.com/Zam6969/VRCLightVolumes/raw/refs/heads/main/ScreenMeshLight/ScreenMeshLight.zip)** · [Source and build notes](./ScreenMeshLight/)
+
+### Install the package
+
+1. Back up the world and close Unity. Use a VRChat Worlds project with the Worlds SDK and UdonSharp installed.
+2. Extract the ZIP. Put its **`red.sim.lightvolumes`** folder directly inside your project's **`Packages`** folder, next to `manifest.json`. Check that `Packages/red.sim.lightvolumes/package.json` exists.
+3. Open Unity and let it compile. This download includes a customized Light Volumes 3.0.1. Keep only one copy installed. If you already use Light Volumes, back up the existing package outside the project and replace it instead of merging folders. If a package manager controls that copy, prevent it from restoring the stock version. Test upgrades from 2.x in a copy of the world first.
+
+The standard VCC and UPM links farther down install the upstream edition. Use the ZIP above for the screen setup tool.
+
+### Connect a screen mesh
+
+1. Save the scene and exit Play Mode. Select the **screen surface** in the Hierarchy. Use a stationary Mesh Renderer with a Mesh Filter, triangles and UV0. If the frame and screen share one mesh, separate the lit surface first. Multiple panels can share one mesh if their UVs use one video atlas.
+2. Open the **⋮** menu on **Mesh Renderer** and choose **Set Up Screen Mesh Light**. You can also use **Tools → Light Volumes → Set Up Screen Mesh Light**.
+3. Check **Screen Texture**. For VideoTXL, use the same Custom Render Texture asset as the screen material. For another player, drag its saved Render Texture here. Match **Tiling** and **Offset** to the screen. A still texture works for testing.
+4. Click **Set Up Screen Mesh Light**. The tool creates or reuses the scene's Light Volume Manager, splits the surface into lighting sections and writes generated assets under `Assets/ScreenMeshLight`. Keep that folder. A manager supports one mesh-light input. Rebuilding replaces the active input after confirmation.
+5. Save the scene, enter Play Mode and play a video. Try a high-contrast red/blue image with a compatible receiver close to the screen. Adjust **Intensity**, **Screen Color** and **Panel Reach** under **Tools → Light Volumes → Realtime Mesh Light Settings**.
+
+### Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Mesh cannot be read | Select the model file, enable **Read/Write** in its import settings, then click **Apply**. |
+| Light is behind the screen | Toggle **Flip lit side** in setup and rebuild. Use a single-sided mesh with consistent triangle winding. |
+| Video plays but the room stays dark | Verify the live texture is assigned and updating. Test a material with Light Volumes support enabled inside the volume. Ordinary unlit materials do not receive this lighting. |
+| Colors come from the wrong area | Check UV0, tiling and offset. Custom shader UV distortion is not reproduced. Rebuild after changing the mesh, its transform or its texture assignment. |
+| The setup menu is missing | Check for compiler errors and confirm the ZIP folder is directly under `Packages`. The project at the repository root uses the older package. |
+
+## Upstream VRC Light Volumes
+
+**[Standard installation](#Installation-through-VRChat-Creator-Companion)**
 
 This is a free open-source asset, so if you like it, I would be very happy if you **[Support me on Patreon](https://www.patreon.com/red_sim/ "Support me on Patreon")**.
 There is a bunch of other cool assets you will get there!
